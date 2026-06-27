@@ -2,13 +2,14 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as tf from '@tensorflow/tfjs';
 
-// Asset Imports (keep as is)
+// Asset Imports
 import EyeIcon from '../assets/icons/Eye_Vector.png';
 import DocumentIcon from '../assets/icons/Document_Vector.png';
 import PlantIcon from '../assets/icons/Plant_Vector.png';
 import PlanetIcon from '../assets/icons/Planet_Vector.png';
 import SparkleIcon from '../assets/icons/Sparkle_Vector.png';
 import Mountains from '../assets/images/MountainImage.png';
+import PatternBackground from '../assets/images/Scrolling_Icon.gif';
 
 const Home = () => {
   const [loading, setLoading] = useState(false);
@@ -23,7 +24,7 @@ const Home = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // AI Model Logic (keep as is)
+  // AI Model Logic
   useEffect(() => {
     const loadOurionModel = async () => {
       try {
@@ -68,7 +69,10 @@ const Home = () => {
     <div style={{ backgroundColor: '#F3F3E7', fontFamily: "'Inria Sans', sans-serif", overflowX: 'hidden' }}>
       
       {/* 1. HERO SECTION */}
-      <section style={{...heroSectionStyle, height: isMobile ? '70vh' : '85vh'}}>
+      <section style={{...heroSectionStyle, height: isMobile ? '70vh' : '85vh', backgroundImage: `url(${PatternBackground})`,
+        backgroundSize: 'cover', 
+        backgroundRepeat: 'no-repeat', 
+        backgroundPosition: 'center'}}>
         <input type="file" accept="image/*" ref={fileInputRef} style={{ display: 'none' }} onChange={handleFileChange} />
         <div style={{...logoGroupStyle, flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '10px' : '20px'}}>
           <img src="/Ourion_Logo.png" alt="Logo" style={{ height: isMobile ? '60px' : '80px' }} />
